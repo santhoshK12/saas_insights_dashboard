@@ -1,6 +1,8 @@
 streamlit
-pandas
+openai
+python-dotenv
 numpy
 matplotlib
 reportlab
-openai
+pypdf2
+pandas

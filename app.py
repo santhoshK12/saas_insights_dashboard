@@ -10,6 +10,15 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
 from openai import OpenAI
 
+
+
+
+OPENAI_API_KEY = st.secrets.get("OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY")
+
+if not OPENAI_API_KEY:
+    st.warning("AI summary is ON but OPENAI_API_KEY is not set. Set it in Streamlit secrets (cloud) or .env (local).")
+
+
 # ---------- UI ----------
 st.set_page_config(page_title="AI SaaS Insights Dashboard", page_icon="📈", layout="wide")
 st.title("📈 AI SaaS Insights Dashboard")
